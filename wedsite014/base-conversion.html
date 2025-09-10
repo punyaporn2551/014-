@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>แปลงเลขฐาน</title>
+  <link rel="stylesheet" href="css/style0.css">
+</head>
+
+<body>
+  <h1>แปลงเลขฐาน</h1>
+  
+  <nav>
+    <ul>
+      <li><a href="index.html">หน้าแรก</a></li>
+      <li><a href="number-bases.html">เลขฐาน</a></li>
+      <li><a href="base-conversion.html">แปลงเลขฐาน</a></li>
+      <li><a href="logic.html">ตรรกศาสตร์</a></li>
+    </ul>
+  </nav>
+
+  <p>วิธีการแปลงเลขฐาน
+    มีวิธีการแปลงหลายแบบ ขึ้นอยู่กับระบบฐานที่ต้องการเปลี่ยน:
+    แปลงจากเลขฐานอื่นเป็นเลขฐานสิบ (Decimal Conversion):
+    นำแต่ละหลักของตัวเลขในฐานเดิมมาคูณกับเลขยกกำลังของฐานนั้นๆ โดยเริ่มจากเลขยกกำลัง 0 ที่หลักขวาสุด แล้วเพิ่มขึ้นทีละ 1
+    ไปทางซ้าย จากนั้นนำผลคูณทั้งหมดมาบวกกัน
+    แปลงจากเลขฐานสิบเป็นเลขฐานอื่น (เช่น เลขฐานสอง):
+    ให้นำเลขฐานสิบมาหารด้วยฐานที่ต้องการ (เช่น 2) ไปเรื่อยๆ จนกว่าผลหารจะได้ 0 โดยจดเศษที่ได้จากการหารทุกครั้ง
+    แล้วนำเศษที่ได้เรียงจากล่างขึ้นบนเพื่อเป็นตัวเลขในฐานใหม่
+    ตัวอย่างการแปลง
+    แปลงเลขฐานสองเป็นฐานสิบ (Binary to Decimal):
+    เลข (1101)₂ = (1 × 2³) + (1 × 2²) + (0 × 2¹) + (1 × 2⁰) = 8 + 4 + 0 + 1 = 13₁₀
+    แปลงเลขฐานสิบเป็นฐานสอง (Decimal to Binary):
+    การแปลงเลข (13)₁₀ ให้เป็นเลขฐานสอง จะได้ (1101)₂ โดยใช้วิธีการหารด้วย 2 ดังกล่าวข้างต้น</p>
+
+  <p>พิมพ์เลขฐาน 10 แล้วแปลง:</p>
+  <input type="number" id="decimalInput" placeholder="ป้อนเลขฐานสิบ">
+  <button onclick="convertBase()">แปลง</button>
+
+  <p id="result"></p>
+
+  <script>
+    function convertBase() {
+      const dec = parseInt(document.getElementById("decimalInput").value);
+      if (isNaN(dec)) {
+        document.getElementById("result").innerText = "กรุณาป้อนตัวเลข";
+        return;
+      }
+      document.getElementById("result").innerHTML = `
+        เลขฐาน 2: ${dec.toString(2)}<br>
+        เลขฐาน 8: ${dec.toString(8)}<br>
+        เลขฐาน 16: ${dec.toString(16).toUpperCase()}
+      `;
+    }
+  </script>
+</body>
+
+</html>
